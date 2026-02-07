@@ -1,2 +1,7 @@
+[env]
+_.file = { path = ".env", tools = true }
+
 [tools]
+flyway = "11.2.0"
+java = "corretto-21.0.10.7.1"
 ruby = "3.4.8"

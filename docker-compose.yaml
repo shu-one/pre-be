@@ -1,0 +1,12 @@
+services:
+  pre-be_db:
+    build:
+      context: ./db/pre-be
+      args:
+        POSTGRES_VERSION: ${PRE_BE_POSTGRESQL_VERSION}
+    environment:
+      POSTGRES_DB: pre-be
+      POSTGRES_USER: service
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
