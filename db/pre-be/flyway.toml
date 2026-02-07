@@ -1,0 +1,8 @@
+[flyway]
+locations = ["filesystem:sql"]
+
+[environments.default]
+url = "jdbc:postgresql://localhost:5432/pre-be"
+user = "service"
+password = "password"
+
