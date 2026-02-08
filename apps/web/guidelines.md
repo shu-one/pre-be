@@ -42,5 +42,17 @@ class SampleTest < ActiveSupport::TestCase
 end
 ```
 
-## 3. コードスタイル
+## 3. データベース・スキーマの更新
+
+ActiveRecord モデルを使用する際、最新の DB スキーマを `apps/web/db/schema.rb` に反映させる必要があります。
+以下のコマンドを実行して、スキーマファイルを更新してください。
+
+```console
+$ cd apps/web
+$ bundle exec rails db:schema:dump
+```
+
+※ 本プロジェクトではマイグレーション管理に Flyway を使用しているため、Rails のマイグレーション（`rails db:migrate`）ではなく、既存の DB からスキーマをダンプする運用としています。
+
+## 4. コードスタイル
 - **Ruby/Rails**: 基本的に Rails の標準的な規約に従います。静的解析ツールとして `rubocop` が導入されています（`Gemfile` 参照）。
