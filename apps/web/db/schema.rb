@@ -19,7 +19,7 @@ ActiveRecord::Schema[8.1].define(version: 0) do
     t.timestamptz "created_at", default: -> { "CURRENT_TIMESTAMP" }
     t.string "email", limit: 255, null: false
     t.timestamptz "last_login_at"
-    t.string "password_hash", limit: 255, null: false
+    t.string "password_digest", limit: 255, null: false
     t.timestamptz "updated_at", default: -> { "CURRENT_TIMESTAMP" }
     t.index ["email"], name: "idx_account_logins_email"
     t.unique_constraint ["email"], name: "account_logins_email_key"
