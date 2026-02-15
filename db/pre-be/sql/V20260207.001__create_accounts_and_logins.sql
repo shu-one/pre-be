@@ -10,7 +10,7 @@ CREATE TABLE accounts (
 CREATE TABLE account_logins (
     account_id UUID PRIMARY KEY REFERENCES accounts (id) ON DELETE CASCADE,
     email VARCHAR(255) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
+    password_digest VARCHAR(255) NOT NULL,
     last_login_at TIMESTAMP WITH TIME ZONE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT current_timestamp,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT current_timestamp
