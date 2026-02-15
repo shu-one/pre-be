@@ -67,3 +67,5 @@ group :test do
 end
 
 gem "pg", "~> 1.6"
+
+gem "shakapacker", "= 9.5"
