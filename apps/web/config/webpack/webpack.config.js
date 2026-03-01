@@ -2,12 +2,9 @@
 const { generateWebpackConfig } = require('shakapacker');
 const isDevelopment = process.env.NODE_ENV !== 'production';
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const { resolve } = require('node:path');
 
-const webpackConfig = generateWebpackConfig({
-  devServer: {
-    host: '127.0.0.1',
-  },
-});
+const webpackConfig = generateWebpackConfig();
 
 // React 18+ の automatic runtime を有効にするための SWC 設定修正
 const lastRule =
@@ -38,4 +35,21 @@ if (isDevelopment && process.env.WEBPACK_SERVE === 'true') {
   webpackConfig.plugins.push(new ReactRefreshWebpackPlugin());
 }
 
-module.exports = webpackConfig;
+module.exports = {
+  ...webpackConfig,
+  watchOptions: {
+    ignored: [
+      '**/node_modules/**',
+      '**/public/packs/**',
+      '**/public/packs-dev/**',
+    ],
+  },
+  resolve: {
+    ...webpackConfig.resolve,
+    alias: {
+      ...webpackConfig.resolve.alias,
+      '@': resolve(__dirname, '../../app/javascript'),
+    },
+    extensions: ['.js', '.ts', '.tsx', '.jsx', '.json'],
+  },
+};
