@@ -51,6 +51,11 @@ RSpec.describe "Accounts", type: :request do
         expect(response).to redirect_to(root_path)
       end
 
+      it "セッションにアカウントIDが保存されること" do
+        post "/accounts", params: valid_params
+        expect(session[:account_id]).to eq Account.last.id
+      end
+
       it "パスワードが暗号化されていること" do
         post "/accounts", params: valid_params
         account_login = AccountLogin.last

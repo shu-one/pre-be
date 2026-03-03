@@ -1,4 +1,6 @@
 class AccountsController < ApplicationController
+  skip_before_action :authenticate_account!, only: %i[new create]
+
   def new
     @account = Account.new
     @account.build_account_login
@@ -11,6 +13,7 @@ class AccountsController < ApplicationController
     end
 
     if @account_registration_form.save
+      session[:account_id] = @account_registration_form.account.id
       redirect_to root_path, notice: "アカウントを登録しました"
     else
       render :new, status: :unprocessable_entity
