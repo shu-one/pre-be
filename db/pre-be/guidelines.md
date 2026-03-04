@@ -31,3 +31,19 @@ $ mise exec flyway -- flyway info
 
 ## 3. コードスタイル
 - **SQL**: 上記の命名規則（`VYYYYMMDD.nnn__name.sql`）を厳守してください。
+
+## 4. SQL 静的解析 (SQLFluff)
+
+本プロジェクトでは、SQLFluff を使用して SQL ファイルの静的解析と自動修正を行うことができます。
+
+### 静的解析（Lint）の実行
+`db/pre-be/sql` ディレクトリ内の SQL ファイルに対して解析を実行します。
+```console
+$ mise run sql:lint
+```
+
+### 自動修正（Fix）の実行
+コード規約に従って SQL ファイルを自動修正します。
+```console
+$ mise run sql:fix
+```
