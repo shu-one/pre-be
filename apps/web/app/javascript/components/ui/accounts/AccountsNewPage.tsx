@@ -18,7 +18,6 @@ import {
 } from '@/components/atoms/field';
 import { Input } from '@/components/atoms/input';
 import { Button } from '@/components/atoms/button';
-import { useEffect } from 'react';
 
 export const AccountsNewPage = () => {
   const form = useForm<z.infer<typeof accountSchema>>({
@@ -35,11 +34,6 @@ export const AccountsNewPage = () => {
     formState: { errors, isSubmitting },
   } = form;
 
-  useEffect(() => {
-    console.log('isSubmitting:', isSubmitting);
-    console.log('errors:', errors);
-  }, [isSubmitting]);
-
   async function onSubmit(data: z.infer<typeof accountSchema>) {
     const csrfToken =
       document
@@ -47,8 +41,6 @@ export const AccountsNewPage = () => {
         ?.getAttribute('content') || '';
 
     try {
-      console.log('Sending registration request with data:', data);
-
       const response = await fetch('/accounts', {
         method: 'POST',
         headers: {
@@ -65,17 +57,14 @@ export const AccountsNewPage = () => {
         }),
       });
 
-      console.log('Response:', response);
-
       if (response.ok || response.redirected) {
         window.location.href = '/';
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        console.error('Registration failed:', errorData);
         toast('アカウント登録に失敗しました。');
       }
+
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      console.error('Error during registration:', error);
       toast('通信エラーが発生しました。');
     }
   }

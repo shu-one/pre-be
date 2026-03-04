@@ -21,6 +21,6 @@ class ApplicationController < ActionController::Base
     return if request.path == "/up"
     return if account_signed_in?
 
-    redirect_to new_account_path, alert: "ログインが必要です。"
+    redirect_to new_session_path, alert: "ログインが必要です。"
   end
 end

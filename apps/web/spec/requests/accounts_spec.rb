@@ -53,14 +53,23 @@ RSpec.describe "Accounts", type: :request do
 
       it "セッションにアカウントIDが保存されること" do
         post "/accounts", params: valid_params
-        expect(session[:account_id]).to eq Account.last.id
+        account = Account.last
+        if account
+          expect(session[:account_id]).to eq account.id
+        else
+          raise "Account not created"
+        end
       end
 
       it "パスワードが暗号化されていること" do
         post "/accounts", params: valid_params
         account_login = AccountLogin.last
-        expect(account_login.password_digest).not_to eq "password123"
-        expect(account_login.authenticate("password123")).to be_truthy
+        if account_login
+          expect(account_login.password_digest).not_to eq "password123"
+          expect(account_login.authenticate("password123")).to be_truthy
+        else
+          raise "AccountLogin not created"
+        end
       end
     end
 
