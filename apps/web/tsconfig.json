@@ -12,7 +12,7 @@
     "target": "esnext",
     "moduleResolution": "bundler",
     "types": [],
-    "lib": ["dom"], // React プロジェクトに TypeScript を追加するため。
+    "lib": ["dom", "esnext"], // React プロジェクトに TypeScript を追加するため。
     // Other Outputs
     "sourceMap": true,
     "declaration": true,
@@ -39,12 +39,6 @@
     "noEmit": true,
     "allowSyntheticDefaultImports": true
   },
-  "include": [
-    "app/javascript/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "public",
-    "vendor"
-  ]
+  "include": ["app/javascript/**/*"],
+  "exclude": ["node_modules", "public", "vendor"]
 }

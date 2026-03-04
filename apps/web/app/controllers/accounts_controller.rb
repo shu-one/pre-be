@@ -9,14 +9,14 @@ class AccountsController < ApplicationController
   def create
     @account_registration_form = Accounts::RegistrationForm.new(account_params)
     unless @account_registration_form.valid?
-      return render :new, status: :unprocessable_entity
+      return render :new, status: :unprocessable_entity, notice: "アカウント登録に失敗しました。"
     end
 
-    if @account_registration_form.save
-      session[:account_id] = @account_registration_form.account.id
+    if (account = @account_registration_form.save)
+      session[:account_id] = account.id
       redirect_to root_path, notice: "アカウントを登録しました"
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity, notice: "アカウント登録に失敗しました。"
     end
   end
 
