@@ -46,5 +46,19 @@ ActiveRecord::Schema[8.1].define(version: 0) do
     t.index ["success"], name: "flyway_schema_history_s_idx"
   end
 
+  create_table "goals", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "account_id", null: false
+    t.timestamptz "created_at", default: -> { "CURRENT_TIMESTAMP" }
+    t.string "description", limit: 2048, null: false
+    t.integer "goal_no", null: false
+    t.string "status", limit: 32, null: false
+    t.string "title", limit: 255, null: false
+    t.timestamptz "updated_at", default: -> { "CURRENT_TIMESTAMP" }
+    t.index ["account_id", "created_at"], name: "idx_goals_account_id_created_at"
+    t.index ["account_id", "status", "created_at"], name: "idx_goals_account_id_status_created_at"
+    t.unique_constraint ["account_id", "goal_no"], name: "goals_account_id_goal_no_key"
+  end
+
   add_foreign_key "account_logins", "accounts", name: "account_logins_account_id_fkey", on_delete: :cascade
+  add_foreign_key "goals", "accounts", name: "goals_account_id_fkey", on_delete: :cascade
 end
