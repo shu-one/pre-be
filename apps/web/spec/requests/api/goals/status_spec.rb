@@ -12,7 +12,7 @@ RSpec.describe "Api::Goals::Statuses", type: :request do
 
   describe "GET /api/goals/statuses" do
     it "Goalのステータスコードと表示名の一覧が返されること" do
-      get "/api/goals/statuses", as: :json, headers: { "Host" => "localhost" }
+      get "/api/goals/status", as: :json, headers: { "Host" => "localhost" }
       
       expect(response).to have_http_status(:ok)
       json = JSON.parse(response.body)

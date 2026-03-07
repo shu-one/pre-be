@@ -7,7 +7,9 @@ Rails.application.routes.draw do
   namespace :api do
     resources :goals, only: [:index, :show, :create, :update] do
       collection do
-        resources :statuses, only: [:index], controller: 'goals/status'
+        scope module: :goals do
+          resources :status, only: [:index]
+        end
       end
     end
   end
