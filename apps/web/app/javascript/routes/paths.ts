@@ -7,6 +7,10 @@ export const PATH = {
     path: '/goals',
   },
 
+  goalsNew: {
+    path: '/goals/new',
+  },
+
   goalDetail: {
     path: '/goals/:goalId',
 
