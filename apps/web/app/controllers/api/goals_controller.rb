@@ -26,16 +26,6 @@ class Api::GoalsController < ApplicationController
     end
   end
 
-  private
-
-  def render_not_found
-    render json: { error: 'Not Found' }, status: :not_found
-  end
-
-  def goal_params
-    params.require(:goal).permit(:title, :description, :status)
-  end
-
   def update
     @goal = current_account.goals.find(params[:id])
 
@@ -44,5 +34,15 @@ class Api::GoalsController < ApplicationController
     else
       render json: { errors: @goal.errors.full_messages }, status: :unprocessable_entity
     end
+  end
+
+  private
+
+  def render_not_found
+    render json: { error: 'Not Found' }, status: :not_found
+  end
+
+  def goal_params
+    params.require(:goal).permit(:title, :description, :status)
   end
 end
