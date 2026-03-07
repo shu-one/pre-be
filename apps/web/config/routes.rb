@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   delete "/session", to: "session#destroy", as: :session_destroy
 
   namespace :api do
-    resources :goals, only: [:index, :show, :edit, :create, :update] do
+    resources :goals, only: [:index, :show, :create, :update] do
       collection do
         resources :statuses, only: [:index], controller: 'goals/status'
       end

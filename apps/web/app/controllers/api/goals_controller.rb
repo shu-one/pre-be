@@ -12,11 +12,6 @@ class Api::GoalsController < ApplicationController
     render json: @goal
   end
 
-  def edit
-    @goal = current_account.goals.find(params[:id])
-    render json: @goal
-  end
-
   def create
     # 該当アカウントの現在の最大 goal_no を取得し、+1 する
     max_goal_no = current_account.goals.maximum(:goal_no) || 0
