@@ -32,7 +32,7 @@ RSpec.describe "Api::Goals", type: :request do
     end
 
     it "2つ目の Goal を作成したとき goal_no がインクリメントされること" do
-      post api_goals_path, params: valid_attributes, as: :json
+      post api_goals_path, params: valid_attributes, as: :json, headers: { "Host" => "localhost" }
       post api_goals_path, params: { goal: { title: '目標2', description: '説明2', status: 'PLANNING' } }, as: :json
       
       expect(response).to have_http_status(:created)
@@ -48,6 +48,50 @@ RSpec.describe "Api::Goals", type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
       json = JSON.parse(response.body)
       expect(json['errors']).to be_present
+    rescue => e
+      puts "Response Status: #{response.status}"
+      puts "Response Body: #{response.body}"
+      raise e
+    end
+  end
+
+  describe "GET /api/goals" do
+    before do
+      current_account.goals.create!(goal_no: 1, title: '目標1', description: '説明1', status: 'IDEA')
+      current_account.goals.create!(goal_no: 2, title: '目標2', description: '説明2', status: 'PLANNING')
+      current_account.goals.create!(goal_no: 3, title: '目標3', description: '説明3', status: 'IDEA')
+    end
+
+    let(:current_account) { account }
+
+    it "すべてのアカウントの目標が取得できること" do
+      get api_goals_path, as: :json, headers: { "Host" => "localhost" }
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json.size).to eq(3)
+    end
+
+    it "status で絞り込みができること" do
+      get api_goals_path, params: { status: 'IDEA' }, as: :json, headers: { "Host" => "localhost" }
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json.size).to eq(2)
+      expect(json.all? { |g| g['status'] == 'IDEA' }).to be_truthy
+    end
+
+    it "別の status で絞り込みができること" do
+      get api_goals_path, params: { status: 'PLANNING' }, as: :json, headers: { "Host" => "localhost" }
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json.size).to eq(1)
+      expect(json.first['status'] == 'PLANNING').to be_truthy
+    end
+
+    it "該当する目標がない場合は空の配列が返ること" do
+      get api_goals_path, params: { status: 'ACHIEVED' }, as: :json, headers: { "Host" => "localhost" }
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json).to be_empty
     end
   end
 end

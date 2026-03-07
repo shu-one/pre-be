@@ -1,5 +1,8 @@
 class Api::GoalsController < ApplicationController
   def index
+    @goals = current_account.goals
+    @goals = @goals.where(status: params[:status]) if params[:status].present?
+    render json: @goals
   end
 
   def show
