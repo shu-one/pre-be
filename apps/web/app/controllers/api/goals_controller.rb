@@ -43,6 +43,10 @@ class Api::GoalsController < ApplicationController
   end
 
   def goal_params
-    params.require(:goal).permit(:title, :description, :status)
+    if params.key?(:goal)
+      params.require(:goal).permit(:title, :description, :status)
+    else
+      params.permit(:title, :description, :status)
+    end
   end
 end

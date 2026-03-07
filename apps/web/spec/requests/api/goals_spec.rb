@@ -113,4 +113,46 @@ RSpec.describe "Api::Goals", type: :request do
       expect(response).to have_http_status(:not_found)
     end
   end
+
+  describe "PATCH /api/goals/:id" do
+    let(:goal) { account.goals.create!(goal_no: 1, title: '元々のタイトル', description: '元々の説明', status: 'IDEA') }
+
+    it "タイトルのみ更新できること" do
+      patch api_goal_path(goal), params: { goal: { title: '新しいタイトル' } }, as: :json
+      expect(response).to have_http_status(:ok)
+      
+      json = JSON.parse(response.body)
+      expect(json['title']).to eq('新しいタイトル')
+      expect(json['description']).to eq('元々の説明')
+      expect(json['status']).to eq('IDEA')
+    end
+
+    it "説明のみ更新できること" do
+      patch api_goal_path(goal), params: { goal: { description: '新しい説明' } }, as: :json
+      expect(response).to have_http_status(:ok)
+      
+      json = JSON.parse(response.body)
+      expect(json['title']).to eq('元々のタイトル')
+      expect(json['description']).to eq('新しい説明')
+      expect(json['status']).to eq('IDEA')
+    end
+
+    it "ステータスのみ更新できること" do
+      patch api_goal_path(goal), params: { goal: { status: 'PLANNING' } }, as: :json
+      expect(response).to have_http_status(:ok)
+      
+      json = JSON.parse(response.body)
+      expect(json['title']).to eq('元々のタイトル')
+      expect(json['description']).to eq('元々の説明')
+      expect(json['status']).to eq('PLANNING')
+    end
+
+    it "goalキーがなくてもエラーにならないこと" do
+      patch api_goal_path(goal), params: { title: '新しいタイトル' }, as: :json
+      expect(response).to have_http_status(:ok)
+      
+      json = JSON.parse(response.body)
+      expect(json['title']).to eq('新しいタイトル')
+    end
+  end
 end
