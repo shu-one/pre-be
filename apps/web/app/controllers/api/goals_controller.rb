@@ -1,4 +1,6 @@
 class Api::GoalsController < ApplicationController
+  rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
+
   def index
     @goals = current_account.goals
     @goals = @goals.where(status: params[:status]) if params[:status].present?
@@ -6,9 +8,13 @@ class Api::GoalsController < ApplicationController
   end
 
   def show
+    @goal = current_account.goals.find(params[:id])
+    render json: @goal
   end
 
   def edit
+    @goal = current_account.goals.find(params[:id])
+    render json: @goal
   end
 
   def create
@@ -27,10 +33,21 @@ class Api::GoalsController < ApplicationController
 
   private
 
+  def render_not_found
+    render json: { error: 'Not Found' }, status: :not_found
+  end
+
   def goal_params
     params.require(:goal).permit(:title, :description, :status)
   end
 
   def update
+    @goal = current_account.goals.find(params[:id])
+
+    if @goal.update(goal_params)
+      render json: @goal
+    else
+      render json: { errors: @goal.errors.full_messages }, status: :unprocessable_entity
+    end
   end
 end

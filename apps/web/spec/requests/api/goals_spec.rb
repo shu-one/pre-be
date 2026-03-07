@@ -20,7 +20,7 @@ RSpec.describe "Api::Goals", type: :request do
       expect {
         post api_goals_path, params: valid_attributes, as: :json
       }.to change(Goal, :count).by(1)
-      
+
       expect(response).to have_http_status(:created)
       json = JSON.parse(response.body)
       expect(json['title']).to eq('目標1')
@@ -42,7 +42,7 @@ RSpec.describe "Api::Goals", type: :request do
 
     it "不正なパラメータの場合は作成されないこと" do
       expect {
-        post api_goals_path, params: { goal: { title: '', description: '', status: 'IDEA' } }, as: :json
+        post api_goals_path, params: { goal: { title: '', description: '', status: 'IDEA' } }, as: :json, headers: { "Host" => "localhost" }
       }.not_to change(Goal, :count)
       
       expect(response).to have_http_status(:unprocessable_entity)
@@ -92,6 +92,25 @@ RSpec.describe "Api::Goals", type: :request do
       expect(response).to have_http_status(:ok)
       json = JSON.parse(response.body)
       expect(json).to be_empty
+    end
+  end
+
+  describe "GET /api/goals/:id" do
+    let(:my_goal) { account.goals.create!(goal_no: 1, title: '自分の目標', description: '説明1', status: 'IDEA') }
+    let(:other_account) { Account.create!(username: 'otheruser') }
+    let(:other_goal) { other_account.goals.create!(goal_no: 1, title: '他人の目標', description: '説明2', status: 'IDEA') }
+
+    it "自分の目標が取得できること" do
+      get api_goal_path(my_goal), as: :json
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json['id']).to eq(my_goal.id)
+      expect(json['title']).to eq('自分の目標')
+    end
+
+    it "他人の目標にアクセスした場合、404エラーになること" do
+      get api_goal_path(other_goal), as: :json
+      expect(response).to have_http_status(:not_found)
     end
   end
 end
