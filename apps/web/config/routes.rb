@@ -5,7 +5,11 @@ Rails.application.routes.draw do
   delete "/session", to: "session#destroy", as: :session_destroy
 
   namespace :api do
-    resources :goals, only: [:index, :show, :edit, :create, :update]
+    resources :goals, only: [:index, :show, :edit, :create, :update] do
+      collection do
+        resources :statuses, only: [:index], controller: 'goals/status'
+      end
+    end
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
