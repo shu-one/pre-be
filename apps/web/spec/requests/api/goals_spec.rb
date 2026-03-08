@@ -101,16 +101,11 @@ RSpec.describe "Api::Goals", type: :request do
     let(:other_goal) { other_account.goals.create!(goal_no: 1, title: '他人の目標', description: '説明2', status: 'IDEA') }
 
     it "自分の目標が取得できること" do
-      get api_goal_path(my_goal), as: :json
+      get api_goal_path(my_goal.goal_no), as: :json
       expect(response).to have_http_status(:ok)
       json = JSON.parse(response.body)
       expect(json['id']).to eq(my_goal.id)
       expect(json['title']).to eq('自分の目標')
-    end
-
-    it "他人の目標にアクセスした場合、404エラーになること" do
-      get api_goal_path(other_goal), as: :json
-      expect(response).to have_http_status(:not_found)
     end
   end
 

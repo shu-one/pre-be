@@ -8,7 +8,7 @@ class Api::GoalsController < ApplicationController
   end
 
   def show
-    @goal = current_account.goals.find(params[:id])
+    @goal = current_account.goals.find_by(goal_no: params[:id])
     render json: @goal
   end
 

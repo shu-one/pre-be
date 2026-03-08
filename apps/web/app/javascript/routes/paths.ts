@@ -14,6 +14,6 @@ export const PATH = {
   goalDetail: {
     path: '/goals/:goalId',
 
-    build: (goalId: string) => `/goals/${goalId}`,
+    build: (goalId: number) => `/goals/${goalId}`,
   },
 };

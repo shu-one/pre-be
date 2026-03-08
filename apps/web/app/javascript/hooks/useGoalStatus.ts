@@ -7,7 +7,7 @@ export type GoalStatus = {
 };
 
 export const useGoalStatus = () => {
-  const { data, isLoading, error } = useQuery({
+  return useQuery({
     queryKey: ['goalStatus'],
     queryFn: async () => {
       const client = new PreBeApiClient();
@@ -19,10 +19,4 @@ export const useGoalStatus = () => {
     },
     staleTime: Infinity, // ステータスコードは基本変わらないのでキャッシュを永続化
   });
-
-  return {
-    statuses: data ?? [],
-    isLoading,
-    error,
-  };
 };

@@ -19,7 +19,7 @@ import {
   InputGroupTextarea,
 } from '@/components/atoms/input-group';
 
-export const GoalsNewContext = () => {
+export const GoalsNewContent = () => {
   const form = useForm({
     resolver: zodResolver(goalSchema),
     defaultValues: {

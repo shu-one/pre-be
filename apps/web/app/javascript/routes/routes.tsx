@@ -1,8 +1,9 @@
 import { PATH } from '@/routes/paths';
 import type { RouteObject } from 'react-router-dom';
-import { GoalsNewContext } from '@/components/organisms/content/goal/GoalsNewContext';
+import { GoalsNewContent } from '@/components/organisms/content/goal/GoalsNewContent';
 import { AppTemplate } from '@/components/template/AppTemplate';
-import { HomeContext } from '@/components/organisms/content/HomeContext';
+import { HomeContent } from '@/components/organisms/content/HomeContent';
+import { GoalDetailContent } from '@/components/organisms/content/goal/GoalDetailContent';
 
 export const routes: RouteObject[] = [
   {
@@ -11,11 +12,15 @@ export const routes: RouteObject[] = [
     children: [
       {
         index: true,
-        element: <HomeContext />,
+        element: <HomeContent />,
       },
       {
         path: PATH.goalsNew.path,
-        element: <GoalsNewContext />,
+        element: <GoalsNewContent />,
+      },
+      {
+        path: PATH.goalDetail.path,
+        element: <GoalDetailContent />,
       },
     ],
   },
