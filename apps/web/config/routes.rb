@@ -11,6 +11,7 @@ Rails.application.routes.draw do
           resources :status, only: [:index]
         end
       end
+      resources :milestones, only: [:index, :show, :create, :update, :destroy]
     end
   end
 
