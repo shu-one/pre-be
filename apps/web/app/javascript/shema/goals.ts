@@ -9,7 +9,15 @@ export const descriptionSchema = z
   .min(0, '0文字以上を入力してください')
   .max(1024, '1024文字以下を入力してください');
 
-export const goalSchema = z.object({
+export const goalNewSchema = z.object({
   title: titleSchema,
   description: descriptionSchema,
+});
+
+export const statusSchema = z.string().min(1, 'ステータスを選択してください');
+
+export const goalEditSchema = z.object({
+  title: titleSchema,
+  description: descriptionSchema,
+  status: statusSchema,
 });

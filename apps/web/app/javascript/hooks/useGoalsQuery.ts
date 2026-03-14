@@ -9,7 +9,7 @@ export type Goal = {
   goal_no: number;
 };
 
-export const useGetGoals = (param: { status?: string }) => {
+export const useGoalsQuery = (param: { status?: string }) => {
   return useQuery({
     queryKey: ['goals', param.status],
     queryFn: async () => {

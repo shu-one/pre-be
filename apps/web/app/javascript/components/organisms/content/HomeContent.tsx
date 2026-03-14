@@ -1,4 +1,4 @@
-import { type Goal, useGetGoals } from '@/hooks/useGetGoals';
+import { type Goal, useGoalsQuery } from '@/hooks/useGoalsQuery';
 import {
   Card,
   CardContent,
@@ -6,8 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/atoms/card';
-import { useEffect, useState } from 'react';
-import { useGetGoalStatus } from '@/hooks/useGetGoalStatus';
+import { useGoalStatusQuery } from '@/hooks/useGoalStatusQuery';
 import { Spinner } from '@/components/atoms/spinner';
 import {
   Collapsible,
@@ -20,17 +19,7 @@ import { Link } from 'react-router-dom';
 import { PATH } from '@/routes/paths';
 
 const GoalListItem = (props: { goal: Goal }) => {
-  const [statusMap, setStatusMap] = useState<Map<string, string>>(new Map());
-  const { data: statuses, isFetching } = useGetGoalStatus();
-
-  useEffect(() => {
-    if (statuses) {
-      const map = new Map(
-        statuses.map((status) => [status.code, status.display_name]),
-      );
-      setStatusMap(map);
-    }
-  }, [statuses]);
+  const { data: statuses, isFetching } = useGoalStatusQuery();
 
   return (
     <Card>
@@ -50,17 +39,17 @@ const GoalListItem = (props: { goal: Goal }) => {
         <CollapsibleContent>
           <CardContent className="pt-2 space-y-2">
             <div className="flex flex-row gap-3">
-              <p className="border-b">ステータス</p>
+              <p className="bg-gray-200 p-1">ステータス</p>
               {isFetching ? (
                 <Spinner />
               ) : (
-                <p className="bg-amber-200">
-                  {statusMap.get(props.goal.status) ?? ''}
+                <p className="bg-amber-200 font-black rounded outline-1 p-1">
+                  {statuses!.get(props.goal.status) ?? ''}
                 </p>
               )}
             </div>
             <div className="flex flex-row gap-3">
-              <p className="border-b">説明</p>
+              <p className="bg-gray-200 p-1">説明</p>
               <p style={{ whiteSpace: 'pre-wrap' }}>{props.goal.description}</p>
             </div>
           </CardContent>
@@ -71,13 +60,7 @@ const GoalListItem = (props: { goal: Goal }) => {
 };
 
 export const HomeContent = () => {
-  const { data: goals, isFetching } = useGetGoals({ status: 'IDEA' });
-
-  useEffect(() => {
-    console.log('useEffect');
-    console.log(goals);
-    console.log(isFetching);
-  }, [goals, isFetching]);
+  const { data: goals } = useGoalsQuery({ status: 'IDEA' });
 
   return (
     <Card>
@@ -85,7 +68,7 @@ export const HomeContent = () => {
         <CardTitle>目標一覧</CardTitle>
         <CardDescription>※完了済みの目標は表示されません。</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-2">
         {goals ? (
           goals.map((goal) => <GoalListItem goal={goal} />)
         ) : (

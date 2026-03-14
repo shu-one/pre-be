@@ -4,6 +4,7 @@ import { GoalsNewContent } from '@/components/organisms/content/goal/GoalsNewCon
 import { AppTemplate } from '@/components/template/AppTemplate';
 import { HomeContent } from '@/components/organisms/content/HomeContent';
 import { GoalDetailContent } from '@/components/organisms/content/goal/GoalDetailContent';
+import {GoalEditContent} from "@/components/organisms/content/goal/GoalEditContent";
 
 export const routes: RouteObject[] = [
   {
@@ -21,6 +22,10 @@ export const routes: RouteObject[] = [
       {
         path: PATH.goalDetail.path,
         element: <GoalDetailContent />,
+      },
+      {
+        path: PATH.goalEdit.path,
+        element: <GoalEditContent />,
       },
     ],
   },
