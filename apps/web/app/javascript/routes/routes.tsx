@@ -4,7 +4,9 @@ import { GoalsNewContent } from '@/components/organisms/content/goal/GoalsNewCon
 import { AppTemplate } from '@/components/template/AppTemplate';
 import { HomeContent } from '@/components/organisms/content/HomeContent';
 import { GoalDetailContent } from '@/components/organisms/content/goal/GoalDetailContent';
-import {GoalEditContent} from "@/components/organisms/content/goal/GoalEditContent";
+import { GoalEditContent } from '@/components/organisms/content/goal/GoalEditContent';
+import { MilestoneNewContent } from '@/components/organisms/content/milestone/MilestoneNewContent';
+import { MilestoneEditContent } from '@/components/organisms/content/milestone/MilestoneEditContent';
 
 export const routes: RouteObject[] = [
   {
@@ -26,6 +28,14 @@ export const routes: RouteObject[] = [
       {
         path: PATH.goalEdit.path,
         element: <GoalEditContent />,
+      },
+      {
+        path: PATH.milestoneNew.path,
+        element: <MilestoneNewContent />,
+      },
+      {
+        path: PATH.milestoneEdit.path,
+        element: <MilestoneEditContent />,
       },
     ],
   },

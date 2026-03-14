@@ -30,4 +30,17 @@ export const PATH = {
 
     build: (goalId: number) => `/goals/${goalId}/edit`,
   },
+
+  milestoneNew: {
+    path: '/goals/:goalId/milestones/new',
+
+    build: (goalId: number) => `/goals/${goalId}/milestones/new`,
+  },
+
+  milestoneEdit: {
+    path: '/goals/:goalId/milestones/:milestoneId/edit',
+
+    build: (goalId: number, milestoneId: number) =>
+      `/goals/${goalId}/milestones/${milestoneId}/edit`,
+  },
 };
