@@ -2,7 +2,6 @@ class Milestone < ApplicationRecord
   belongs_to :goal, foreign_key: :goals_id
 
   enum :status, {
-    IDEA: 'IDEA',
     PLANNING: 'PLANNING',
     IN_PROGRESS: 'IN_PROGRESS',
     PAUSED: 'PAUSED',
@@ -12,7 +11,6 @@ class Milestone < ApplicationRecord
 
   def self.status_options
     {
-      IDEA: '構想段階',
       PLANNING: '計画中',
       IN_PROGRESS: '取り込み中',
       PAUSED: 'ペンディング',

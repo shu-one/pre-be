@@ -11,8 +11,8 @@ RSpec.describe "Api::Milestones", type: :request do
 
   describe "GET /api/goals/:goal_id/milestones" do
     before do
-      goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'IDEA')
-      goal.milestones.create!(milestone_no: 2, title: 'MS2', description: 'DESC2', status: 'PLANNING')
+      goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'PLANNING')
+      goal.milestones.create!(milestone_no: 2, title: 'MS2', description: 'DESC2', status: 'IN_PROGRESS')
     end
 
     it "特定のゴールのマイルストーン一覧が取得できること" do
@@ -24,16 +24,16 @@ RSpec.describe "Api::Milestones", type: :request do
     end
 
     it "ステータスで絞り込みができること" do
-      get api_goal_milestones_path(goal.goal_no), params: { status: 'IDEA' }, as: :json
+      get api_goal_milestones_path(goal.goal_no), params: { status: 'PLANNING' }, as: :json
       expect(response).to have_http_status(:ok)
       json = JSON.parse(response.body)
       expect(json.size).to eq(1)
-      expect(json.first['status']).to eq('IDEA')
+      expect(json.first['status']).to eq('PLANNING')
     end
   end
 
   describe "POST /api/goals/:goal_id/milestones" do
-    let(:valid_attributes) { { milestone: { title: '新規MS', description: '新規説明', status: 'IDEA' } } }
+    let(:valid_attributes) { { milestone: { title: '新規MS', description: '新規説明', status: 'PLANNING' } } }
 
   it "新しいマイルストーンが作成されること" do
       expect {
@@ -47,7 +47,7 @@ RSpec.describe "Api::Milestones", type: :request do
     end
 
     it "2つ目のマイルストーンを作成したとき milestone_no がインクリメントされること" do
-      goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'IDEA')
+      goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'PLANNING')
       post api_goal_milestones_path(goal.goal_no), params: valid_attributes, as: :json
       
       expect(response).to have_http_status(:created)
@@ -57,7 +57,7 @@ RSpec.describe "Api::Milestones", type: :request do
   end
 
   describe "GET /api/goals/:goal_id/milestones/:id" do
-    let(:milestone) { goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'IDEA') }
+    let(:milestone) { goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'PLANNING') }
 
     it "特定のマイルストーンが取得できること" do
       get api_goal_milestone_path(goal.goal_no, milestone.milestone_no), as: :json
@@ -69,7 +69,7 @@ RSpec.describe "Api::Milestones", type: :request do
   end
 
   describe "PATCH /api/goals/:goal_id/milestones/:id" do
-    let(:milestone) { goal.milestones.create!(milestone_no: 1, title: '旧MS', description: '旧説明', status: 'IDEA') }
+    let(:milestone) { goal.milestones.create!(milestone_no: 1, title: '旧MS', description: '旧説明', status: 'PLANNING') }
 
     it "マイルストーンを更新できること" do
       patch api_goal_milestone_path(goal.goal_no, milestone.milestone_no), params: { milestone: { title: '新MS' } }, as: :json
@@ -80,7 +80,7 @@ RSpec.describe "Api::Milestones", type: :request do
   end
 
   describe "DELETE /api/goals/:goal_id/milestones/:id" do
-    let!(:milestone) { goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'IDEA') }
+    let!(:milestone) { goal.milestones.create!(milestone_no: 1, title: 'MS1', description: 'DESC1', status: 'PLANNING') }
 
     it "マイルストーンを削除できること" do
       expect {

@@ -1,1 +1,3 @@
-export const GoalDetailContent = () => <div>GoalDetailContent</div>;
+export const GoalDetailContent = () => {
+  return <div>GoalDetailContent</div>;
+};
