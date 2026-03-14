@@ -6,7 +6,7 @@ export type GoalStatus = {
   display_name: string;
 };
 
-export const useGoalStatus = () => {
+export const useGetGoalStatus = () => {
   return useQuery({
     queryKey: ['goalStatus'],
     queryFn: async () => {

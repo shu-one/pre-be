@@ -1,4 +1,4 @@
-import { type Goal, useGoals } from '@/hooks/useGoals';
+import { type Goal, useGetGoals } from '@/hooks/useGetGoals';
 import {
   Card,
   CardContent,
@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from '@/components/atoms/card';
 import { useEffect, useState } from 'react';
-import { useGoalStatus } from '@/hooks/useGoalStatus';
+import { useGetGoalStatus } from '@/hooks/useGetGoalStatus';
 import { Spinner } from '@/components/atoms/spinner';
 import {
   Collapsible,
@@ -21,7 +21,7 @@ import { PATH } from '@/routes/paths';
 
 const GoalListItem = (props: { goal: Goal }) => {
   const [statusMap, setStatusMap] = useState<Map<string, string>>(new Map());
-  const { data: statuses, isFetching } = useGoalStatus();
+  const { data: statuses, isFetching } = useGetGoalStatus();
 
   useEffect(() => {
     if (statuses) {
@@ -71,7 +71,7 @@ const GoalListItem = (props: { goal: Goal }) => {
 };
 
 export const HomeContent = () => {
-  const { data: goals, isFetching } = useGoals({ status: 'IDEA' });
+  const { data: goals, isFetching } = useGetGoals({ status: 'IDEA' });
 
   useEffect(() => {
     console.log('useEffect');

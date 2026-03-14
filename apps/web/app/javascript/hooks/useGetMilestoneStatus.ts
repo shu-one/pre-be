@@ -6,7 +6,7 @@ export type MilestoneStatus = {
   display_name: string;
 };
 
-export const useMilestoneStatus = () => {
+export const useGetMilestoneStatus = () => {
   return useQuery({
     queryKey: ['milestoneStatus'],
     queryFn: async () => {
