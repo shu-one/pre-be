@@ -1,5 +1,6 @@
 class Goal < ApplicationRecord
   belongs_to :account
+  has_many :milestones, foreign_key: :goals_id, dependent: :destroy
 
   enum :status, {
     IDEA: 'IDEA',

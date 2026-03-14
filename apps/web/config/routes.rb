@@ -5,12 +5,18 @@ Rails.application.routes.draw do
   delete "/session", to: "session#destroy", as: :session_destroy
 
   namespace :api do
+    resources :milestones, only: [] do
+      collection do
+        resources :status, only: [:index], module: :milestones, as: :milestones_status
+      end
+    end
     resources :goals, only: [:index, :show, :create, :update] do
       collection do
         scope module: :goals do
           resources :status, only: [:index]
         end
       end
+      resources :milestones, only: [:index, :show, :create, :update, :destroy]
     end
   end
 

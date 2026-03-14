@@ -26,6 +26,20 @@ export class PreBeApiClient {
     });
   }
 
+  async putApi(url: string, data: object) {
+    const csrfToken = this.getCSRFToken();
+
+    return await fetch(url, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrfToken,
+      },
+      body: JSON.stringify(data),
+    });
+  }
+
   private getCSRFToken() {
     return (
       document

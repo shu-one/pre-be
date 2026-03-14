@@ -1,21 +1,23 @@
 import { PreBeApiClient } from '@/lib/api/PreBeApiClient';
 import { useQuery } from '@tanstack/react-query';
 
-export type GoalStatus = {
+export type MilestoneStatus = {
   code: string;
   display_name: string;
 };
 
-export const useGoalStatus = () => {
+export const useMilestoneStatusQuery = () => {
   return useQuery({
-    queryKey: ['goalStatus'],
+    queryKey: ['milestoneStatus'],
     queryFn: async () => {
       const client = new PreBeApiClient();
-      const response = await client.getApi('/api/goals/status');
+      const response = await client.getApi(
+        `/api/milestones/status`,
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch goal statuses');
       }
-      return (await response.json()) as GoalStatus[];
+      return (await response.json()) as MilestoneStatus[];
     },
     staleTime: Infinity, // ステータスコードは基本変わらないのでキャッシュを永続化
   });

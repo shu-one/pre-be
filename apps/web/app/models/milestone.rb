@@ -1,0 +1,26 @@
+class Milestone < ApplicationRecord
+  belongs_to :goal, foreign_key: :goals_id
+
+  enum :status, {
+    PLANNING: 'PLANNING',
+    IN_PROGRESS: 'IN_PROGRESS',
+    PAUSED: 'PAUSED',
+    ACHIEVED: 'ACHIEVED',
+    ABANDONED: 'ABANDONED'
+  }
+
+  def self.status_options
+    {
+      PLANNING: '計画中',
+      IN_PROGRESS: '取り込み中',
+      PAUSED: 'ペンディング',
+      ACHIEVED: '達成',
+      ABANDONED: '断念'
+    }.map { |code, name| { code: code.to_s, display_name: name } }
+  end
+
+  validates :title, presence: true, length: { maximum: 255 }
+  validates :description, presence: true, length: { maximum: 8192 }
+  validates :status, presence: true
+  validates :milestone_no, presence: true, uniqueness: { scope: :goals_id }
+end

@@ -1,9 +1,11 @@
 class Api::GoalsController < ApplicationController
-  rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
-
   def index
     @goals = current_account.goals
-    @goals = @goals.where(status: params[:status]) if params[:status].present?
+    if params[:status].present?
+      status = params[:status]
+      status = status.split(',') if status.is_a?(String)
+      @goals = @goals.where(status: status)
+    end
     render json: @goals
   end
 
@@ -27,7 +29,7 @@ class Api::GoalsController < ApplicationController
   end
 
   def update
-    @goal = current_account.goals.find(params[:id])
+    @goal = current_account.goals.find_by!(goal_no: params[:id])
 
     if @goal.update(goal_params)
       render json: @goal

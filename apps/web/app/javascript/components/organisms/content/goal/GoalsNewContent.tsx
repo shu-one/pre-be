@@ -1,6 +1,6 @@
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { goalSchema } from '@/shema/goals';
+import { goalNewSchema } from '@/shema/goals';
 import { PreBeApiClient } from '@/lib/api/PreBeApiClient';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -21,7 +21,7 @@ import {
 
 export const GoalsNewContent = () => {
   const form = useForm({
-    resolver: zodResolver(goalSchema),
+    resolver: zodResolver(goalNewSchema),
     defaultValues: {
       title: '',
       description:
@@ -33,7 +33,7 @@ export const GoalsNewContent = () => {
     formState: { errors, isSubmitting },
   } = form;
 
-  async function onSubmit(data: z.infer<typeof goalSchema>) {
+  async function onSubmit(data: z.infer<typeof goalNewSchema>) {
     const client = new PreBeApiClient();
 
     try {
