@@ -1,7 +1,11 @@
 class Api::GoalsController < ApplicationController
   def index
     @goals = current_account.goals
-    @goals = @goals.where(status: params[:status]) if params[:status].present?
+    if params[:status].present?
+      status = params[:status]
+      status = status.split(',') if status.is_a?(String)
+      @goals = @goals.where(status: status)
+    end
     render json: @goals
   end
 

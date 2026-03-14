@@ -9,7 +9,7 @@ export type Goal = {
   goal_no: number;
 };
 
-export const useGoalsQuery = (param: { status?: string }) => {
+export const useGoalsQuery = (param: { status?: string | string[] }) => {
   return useQuery({
     queryKey: ['goals', param.status],
     queryFn: async () => {
@@ -17,7 +17,10 @@ export const useGoalsQuery = (param: { status?: string }) => {
 
       const searchParams = new URLSearchParams();
       if (param.status) {
-        searchParams.append('status', param.status);
+        const statusValue = Array.isArray(param.status)
+          ? param.status.join(',')
+          : param.status;
+        searchParams.append('status', statusValue);
       }
 
       const url = searchParams.toString()

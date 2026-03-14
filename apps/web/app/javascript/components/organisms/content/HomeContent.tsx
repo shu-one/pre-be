@@ -2,7 +2,6 @@ import { type Goal, useGoalsQuery } from '@/hooks/useGoalsQuery';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/atoms/card';
@@ -60,13 +59,12 @@ const GoalListItem = (props: { goal: Goal }) => {
 };
 
 export const HomeContent = () => {
-  const { data: goals } = useGoalsQuery({ status: 'IDEA' });
+  const { data: goals } = useGoalsQuery({});
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>目標一覧</CardTitle>
-        <CardDescription>※完了済みの目標は表示されません。</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {goals ? (

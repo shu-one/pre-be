@@ -87,6 +87,22 @@ RSpec.describe "Api::Goals", type: :request do
       expect(json.first['status'] == 'PLANNING').to be_truthy
     end
 
+    it "複数 status で絞り込みができること" do
+      get api_goals_path, params: { status: ['IDEA', 'PLANNING'] }, as: :json, headers: { "Host" => "localhost" }
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json.size).to eq(3) # IDEA(2) + PLANNING(1)
+      expect(json.all? { |g| ['IDEA', 'PLANNING'].include?(g['status']) }).to be_truthy
+    end
+
+    it "カンマ区切りの status で絞り込みができること" do
+      get api_goals_path, params: { status: 'IDEA,PLANNING' }, as: :json, headers: { "Host" => "localhost" }
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json.size).to eq(3) # IDEA(2) + PLANNING(1)
+      expect(json.all? { |g| ['IDEA', 'PLANNING'].include?(g['status']) }).to be_truthy
+    end
+
     it "該当する目標がない場合は空の配列が返ること" do
       get api_goals_path, params: { status: 'ACHIEVED' }, as: :json, headers: { "Host" => "localhost" }
       expect(response).to have_http_status(:ok)
