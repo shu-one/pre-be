@@ -18,6 +18,7 @@ import {
 } from '@/components/atoms/field';
 import { Input } from '@/components/atoms/input';
 import { Button } from '@/components/atoms/button';
+import { PATH } from '@/routes/paths';
 
 export const AccountsNewPage = () => {
   const form = useForm<z.infer<typeof accountSchema>>({
@@ -86,7 +87,11 @@ export const AccountsNewPage = () => {
         <CardHeader>
           <CardTitle>会員登録</CardTitle>
           <CardDescription>
-            ※ 登録済みのアカウントがある場合はログイン画面からご利用ください。
+            ※ 登録済みのアカウントがある場合は
+            <a href={PATH.sessionNew.path} className={'text-blue-500'}>
+              ログイン画面
+            </a>
+            からご利用ください。
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -19,6 +19,7 @@ import {
 import { Input } from '@/components/atoms/input';
 import { Button } from '@/components/atoms/button';
 import { toast } from 'sonner';
+import { PATH } from '@/routes/paths';
 
 export const SessionNewPage = () => {
   const form = useForm<z.infer<typeof sessionSchema>>({
@@ -71,7 +72,11 @@ export const SessionNewPage = () => {
         <CardHeader>
           <CardTitle>ログイン</CardTitle>
           <CardDescription>
-            ※ アカウントを作成していない場合は会員登録を行ってください。
+            ※ アカウントを作成していない場合は
+            <a href={PATH.accountsNew.path} className={'text-blue-500'}>
+              会員登録
+            </a>
+            を行ってください。
           </CardDescription>
         </CardHeader>
         <CardContent>

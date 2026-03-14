@@ -3,6 +3,14 @@ export const PATH = {
     path: '/',
   },
 
+  sessionNew: {
+    path: '/session/new',
+  },
+
+  accountsNew: {
+    path: '/accounts/new',
+  },
+
   goals: {
     path: '/goals',
   },
