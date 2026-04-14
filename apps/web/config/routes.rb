@@ -16,7 +16,11 @@ Rails.application.routes.draw do
           resources :status, only: [:index]
         end
       end
-      resources :milestones, only: [:index, :show, :create, :update, :destroy]
+      resources :milestones, only: [:index, :show, :create, :update, :destroy] do
+        collection do
+          post :generate
+        end
+      end
     end
   end
 

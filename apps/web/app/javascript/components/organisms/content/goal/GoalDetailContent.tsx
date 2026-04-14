@@ -7,6 +7,8 @@ import { Button } from '@/components/atoms/button';
 import { PATH } from '@/routes/paths';
 import { useMilestonesQuery } from '@/hooks/useMilestonesQuery';
 import { useMilestoneStatusQuery } from '@/hooks/useMilestoneStatusQuery';
+import { useMilestonesGenerateMutation } from '@/hooks/useMilestonesGenerateMutation';
+import { Sparkles, Loader2 } from 'lucide-react';
 import {
   Collapsible,
   CollapsibleContent,
@@ -32,6 +34,8 @@ export const GoalDetailContent = () => {
 
   const { data: milestoneStatuses, isLoading: isLoadingMilestoneStatuses } =
     useMilestoneStatusQuery();
+
+  const generateMilestones = useMilestonesGenerateMutation(goalNo ?? 0);
 
   if (
     isLoadingGoal ||
@@ -83,6 +87,19 @@ export const GoalDetailContent = () => {
             onClick={() => navigate(PATH.milestoneNew.build(goal!.goal_no))}
           >
             <p>マイルストーン追加</p>
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => generateMilestones.mutate()}
+            disabled={generateMilestones.isPending}
+            className="flex items-center gap-2"
+          >
+            {generateMilestones.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="h-4 w-4 text-yellow-500" />
+            )}
+            <p>AIで生成</p>
           </Button>
         </div>
 
