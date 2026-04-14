@@ -42,6 +42,37 @@ class Api::MilestonesController < ApplicationController
     head :no_content
   end
 
+  def generate
+    generated_milestones = MilestoneGeneratorService.new(@goal).generate
+
+    if generated_milestones.blank?
+      render json: { error: 'Failed to generate milestones' }, status: :service_unavailable
+      return
+    end
+
+    results = []
+    max_milestone_no = @goal.milestones.maximum(:milestone_no) || 0
+
+    ActiveRecord::Base.transaction do
+      generated_milestones.each_with_index do |m, index|
+        milestone = @goal.milestones.build(
+          title: m["title"],
+          description: m["description"],
+          status: :PLANNING,
+          milestone_no: max_milestone_no + index + 1
+        )
+        milestone.save!
+        results << milestone
+      end
+    end
+
+    render json: results, status: :created
+  rescue ActiveRecord::RecordInvalid => e
+    render json: { errors: e.record.errors.full_messages }, status: :unprocessable_entity
+  rescue StandardError => e
+    render json: { error: e.message }, status: :internal_server_error
+  end
+
   private
 
   def set_goal
